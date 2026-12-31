@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Dream | 2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #030610;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.sky {
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(ellipse at 50% 80%, #18264a 0%, transparent 65%),
+    linear-gradient(180deg, #02030b, #0b1530 65%, #111d35);
+    overflow: hidden;
+}
+
+/* MOON */
+
+.moon {
+    position: absolute;
+    top: 10%;
+    right: 17%;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #fff5d6;
+    box-shadow:
+        0 0 35px #fff1bd,
+        0 0 90px #ffe5a066;
+}
+
+/* STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+    radial-gradient(2px 2px at 10% 20%, white, transparent),
+    radial-gradient(2px 2px at 30% 40%, white, transparent),
+    radial-gradient(2px 2px at 50% 15%, white, transparent),
+    radial-gradient(2px 2px at 70% 30%, white, transparent),
+    radial-gradient(2px 2px at 85% 50%, white, transparent),
+    radial-gradient(2px 2px at 20% 70%, white, transparent),
+    radial-gradient(2px 2px at 90% 10%, white, transparent);
+    background-size: 220px 180px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: .35;}
+    to {opacity: 1;}
+}
+
+/* MOUNTAINS */
+
+.mountains {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 35%;
+    background: #080f20;
+    clip-path: polygon(
+        0 45%, 12% 20%, 25% 55%,
+        40% 12%, 55% 50%, 72% 18%,
+        88% 48%, 100% 15%, 100% 100%, 0 100%
+    );
+}
+
+.foreground {
+    position: absolute;
+    bottom: 0;
+    height: 15%;
+    width: 100%;
+    background: linear-gradient(#101a29, #050911);
+    border-radius: 50% 50% 0 0;
+}
+
+/* FIREWORKS */
+
+#fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* FANUSH */
+
+.lantern {
+    position: absolute;
+    bottom: -120px;
+    width: 38px;
+    height: 55px;
+    background:
+    radial-gradient(ellipse at 50% 85%, #fff3a0 0%, #ffad36 30%, #e35a19 75%, #8c2c18 100%);
+    border-radius: 45% 45% 35% 35%;
+    box-shadow:
+        0 0 12px #ffb347,
+        0 0 35px #ff7b24,
+        inset 0 -8px 12px #7c281d;
+    animation: floatUp linear infinite;
+}
+
+.lantern::before {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 7px;
+    width: 24px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffd36b;
+    box-shadow: 0 0 15px #ff9d2e;
+}
+
+.lantern::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 4px;
+    width: 30px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffca65;
+    opacity: .7;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translate(0, 0) rotate(-5deg);
+        opacity: 0;
+    }
+    10% {opacity: 1;}
+    50% {
+        transform: translate(35px, -55vh) rotate(8deg);
+    }
+    100% {
+        transform: translate(-25px, -125vh) rotate(-8deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN CONTENT */
+
+.content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    text-align: center;
+    z-index: 5;
+}
+
+.subtitle {
+    letter-spacing: 7px;
+    font-size: 12px;
+    color: #e9c981;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 9vw, 100px);
+    font-weight: 400;
+    letter-spacing: -3px;
+    background: linear-gradient(120deg, #fff5d1, #e6bb68, #fff);
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 20px #e4b85a44);
+}
+
+.year {
+    font-size: clamp(35px, 6vw, 65px);
+    letter-spacing: 15px;
+    color: #e9c77c;
+    margin-top: 5px;
+}
+
+.description {
+    margin-top: 25px;
+    color: #c3c8d9;
+    font-size: 16px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+button {
+    margin-top: 35px;
+    padding: 15px 35px;
+    border: 1px solid #d8b66b;
+    border-radius: 40px;
+    background: #d8b66b;
+    color: #080b14;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+button:hover {
+    background: transparent;
+    color: #f3d58d;
+    box-shadow: 0 0 30px #d8b66b66;
+    transform: translateY(-3px);
+}
+
+/* SURPRISE */
+
+#surprise {
+    display: none;
+    margin: 25px auto 0;
+    max-width: 500px;
+    padding: 20px;
+    border-radius: 15px;
+    background: #ffffff0d;
+    border: 1px solid #d8b66b55;
+    backdrop-filter: blur(10px);
+    animation: appear .8s ease;
+}
+
+#surprise h2 {
+    color: #f4d58a;
+    font-family: Georgia, serif;
+    margin-bottom: 12px;
+}
+
+#surprise p {
+    color: #e2e4ec;
+    line-height: 1.8;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #8e96a9;
+    font-size: 11px;
+    letter-spacing: 3px;
+    z-index: 5;
+}
+
+@media(max-width:600px) {
+    .moon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .subtitle {
+        letter-spacing: 4px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+
+    <div class="stars"></div>
+    <div class="moon"></div>
+
+    <canvas id="fireworks"></canvas>
+
+    <div class="mountains"></div>
+    <div class="foreground"></div>
+
+    <div class="content">
+
+        <div class="subtitle">A NIGHT TO REMEMBER</div>
+
+        <h1>Happy New Year</h1>
+
+        <div class="year">2027</div>
+
+        <p class="description">
+            May this beautiful new beginning bring<br>
+            endless happiness, unforgettable memories<br>
+            and a thousand reasons to smile.
+        </p>
+
+        <button onclick="openSurprise()">
+            ✨ OPEN YOUR SURPRISE
+        </button>
+
+        <div id="surprise">
+            <h2>A Little Wish For You ♡</h2>
+            <p>
+                May your dreams find their way to reality.
+                May your days be filled with peace,
+                laughter and beautiful moments.
+                Here's to a wonderful 2027!
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE · 2027
+    </div>
+
+</div>
+
+<script>
+
+// CREATE FLYING FANUSH
+
+for(let i = 0; i < 18; i++) {
+
+    let lantern = document.createElement("div");
+    lantern.className = "lantern";
+
+    lantern.style.left = Math.random()*100 + "%";
+    lantern.style.animationDuration =
+        (18 + Math.random()*22) + "s";
+
+    lantern.style.animationDelay =
+        (-Math.random()*35) + "s";
+
+    lantern.style.transform =
+        "scale(" + (0.5 + Math.random()*0.8) + ")";
+
+    document.querySelector(".sky").appendChild(lantern);
+}
+
+// SURPRISE MESSAGE
+
+function openSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+// FIREWORKS ENGINE
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+function explode(x,y) {
+
+    const colors = [
+        "#ffd166",
+        "#ff5e78",
+        "#70d6ff",
+        "#c77dff",
+        "#ffffff",
+        "#ff9f43"
+    ];
+
+    let color = colors[Math.floor(Math.random()*colors.length)];
+
+    for(let i=0; i<100; i++) {
+
+        let angle = Math.random()*Math.PI*2;
+        let speed = Math.random()*5+1;
+
+        particles.push({
+            x:x,
+            y:y,
+            vx:Math.cos(angle)*speed,
+            vy:Math.sin(angle)*speed,
+            alpha:1,
+            decay:Math.random()*.012+.009,
+            size:Math.random()*2+1,
+            color:color
+        });
+    }
+}
+
+function animate() {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,i)=>{
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vx *= .985;
+        p.vy *= .985;
+        p.vy += .025;
+
+        p.alpha -= p.decay;
+
+        ctx.globalAlpha = Math.max(0,p.alpha);
+        ctx.fillStyle = p.color;
+
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fill();
+
+        if(p.alpha <= 0) {
+            particles.splice(i,1);
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animate);
+}
+
+function randomFirework() {
+
+    let x = Math.random()*canvas.width;
+    let y = Math.random()*canvas.height*.55;
+
+    explode(x,y);
+}
+
+setInterval(randomFirework,1100);
+
+animate();
+
+</script>
+
+</body>
+</html>
